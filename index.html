@@ -85,4 +85,20 @@ $('saveTemplates').onclick=()=>{for(let [id,k] of [['fullTemplate','full'],['min
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fenrir-backup-'+dateKey(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.version!==1||!x.days||!x.templates||!Array.isArray(x.templates.full)||!Array.isArray(x.templates.minimum))throw Error();for(let [k,d] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!d||!['full','minimum'].includes(d.mode)||!Array.isArray(d.tasks)||d.tasks.some(t=>!t||typeof t.text!=='string'||!pillars.includes(t.pillar)||!['full','minimum','both'].includes(t.mode)))throw Error();}if(!confirm('Replace all current journal data with this backup?'))return;data=x;save();render();$('templateStatus').textContent='Backup restored.';$('backupStatus').textContent='Backup restored.';}catch(e){$('backupStatus').textContent='Invalid backup file.';}finally{$('file').value='';}};
 render();
-</script></body></html>
+</script><footer style="
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  border-top: 1px solid #2878cf;
+  color: #a0aec0;
+  font-size: 13px;
+  line-height: 1.6;
+">
+  <strong>© 2026 Project Fenrir.
+  All rights reserved.</strong>
+  <br>
+  Free for personal use only.
+  <br>
+  Commercial use, redistribution and resale
+  prohibited without prior written permission.
+</footer></body></html>
